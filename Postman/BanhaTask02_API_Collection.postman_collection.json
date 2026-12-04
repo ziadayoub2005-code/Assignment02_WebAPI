@@ -1,0 +1,661 @@
+{
+  "info": {
+    "_postman_id": "a7b4f1d2-8e34-4b9a-9c56-1234567890ab",
+    "name": "Banha Task 02 - Department & Courses API",
+    "description": "Complete API documentation for Banha Task 02 (ASP.NET Core 8 Web API with Entity Framework Core).\n\n### Base URL\nUses the collection variable `{{baseUrl}}` (default: `http://localhost:5145`).\n\n### Data Model\n- **Department**: `stID` (Primary Key), `Name`, and a 1-to-many navigation collection `Courses`.\n- **Course**: `Id` (Primary Key), `Name`, `Description`, `Duration`, and `DeptId` (Foreign Key to `Department.stID`).\n\n### Key Endpoints (Requirement 2)\nReturns each department's name and its number of courses in **two different ways**:\n1. **Customized Serialization Options**: `GET /api/Department/CoursesCountBySerialization` — uses custom `JsonSerializerOptions` (`ReferenceHandler.IgnoreCycles`, `CamelCase`, `WriteIndented`).\n2. **DTO Approach**: `GET /api/Department/CoursesCountByDTO` — maps entities cleanly into `List<DeptCourseCountDTO>`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5145",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Departments",
+      "description": "Endpoints for managing departments and retrieving department course counts.",
+      "item": [
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department"
+              ]
+            },
+            "description": "Retrieves all departments along with their related courses.\n\n**Status Codes:**\n- `200 OK`: Returns the JSON array of departments."
+          },
+          "response": [
+            {
+              "name": "200 OK - Seeded Departments",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"stID\": 1,\n    \"name\": \"Computer Science\",\n    \"courses\": [\n      {\n        \"id\": 1,\n        \"name\": \"Data Structures\",\n        \"description\": \"Core data structures and complexity\",\n        \"duration\": 40,\n        \"deptId\": 1,\n        \"department\": null\n      },\n      {\n        \"id\": 2,\n        \"name\": \"Algorithms\",\n        \"description\": \"Design and analysis of algorithms\",\n        \"duration\": 45,\n        \"deptId\": 1,\n        \"department\": null\n      },\n      {\n        \"id\": 3,\n        \"name\": \"Operating Systems\",\n        \"description\": \"Processes, threads, and memory management\",\n        \"duration\": 50,\n        \"deptId\": 1,\n        \"department\": null\n      }\n    ]\n  },\n  {\n    \"stID\": 2,\n    \"name\": \"Information Systems\",\n    \"courses\": [\n      {\n        \"id\": 4,\n        \"name\": \"Database Systems\",\n        \"description\": \"Relational design and SQL\",\n        \"duration\": 36,\n        \"deptId\": 2,\n        \"department\": null\n      },\n      {\n        \"id\": 5,\n        \"name\": \"System Analysis\",\n        \"description\": \"Requirements and UML modeling\",\n        \"duration\": 30,\n        \"deptId\": 2,\n        \"department\": null\n      }\n    ]\n  },\n  {\n    \"stID\": 3,\n    \"name\": \"Software Engineering\",\n    \"courses\": [\n      {\n        \"id\": 6,\n        \"name\": \"ASP.NET Core Web API\",\n        \"description\": \"Building RESTful APIs with .NET 8\",\n        \"duration\": 48,\n        \"deptId\": 3,\n        \"department\": null\n      }\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Department By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "1"
+              ]
+            },
+            "description": "Retrieves a single department by its primary key `stID`, including its courses.\n\n**Path Parameters:**\n- `id` (int): The department's `stID`.\n\n**Status Codes:**\n- `200 OK`: Department found.\n- `404 Not Found`: No department exists with the given `stID`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Department Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"stID\": 1,\n  \"name\": \"Computer Science\",\n  \"courses\": [\n    {\n      \"id\": 1,\n      \"name\": \"Data Structures\",\n      \"description\": \"Core data structures and complexity\",\n      \"duration\": 40,\n      \"deptId\": 1,\n      \"department\": null\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Algorithms\",\n      \"description\": \"Design and analysis of algorithms\",\n      \"duration\": 45,\n      \"deptId\": 1,\n      \"department\": null\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Operating Systems\",\n      \"description\": \"Processes, threads, and memory management\",\n      \"duration\": 50,\n      \"deptId\": 1,\n      \"department\": null\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Courses Count (Way 1 - Serialization Options)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/CoursesCountBySerialization",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "CoursesCountBySerialization"
+              ]
+            },
+            "description": "**Way 1 (Customize Serialization Options):**\nReturns each department's name and course count using custom `JsonSerializerOptions` (`ReferenceHandler.IgnoreCycles`, `JsonNamingPolicy.CamelCase`, and `WriteIndented = true`).\n\n**Status Codes:**\n- `200 OK`: Formatted JSON array with `departmentName` and `coursesCount`."
+          },
+          "response": [
+            {
+              "name": "200 OK - Courses Count via Serialization Options",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department/CoursesCountBySerialization",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department",
+                    "CoursesCountBySerialization"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"departmentName\": \"Computer Science\",\n    \"coursesCount\": 3\n  },\n  {\n    \"departmentName\": \"Information Systems\",\n    \"coursesCount\": 2\n  },\n  {\n    \"departmentName\": \"Software Engineering\",\n    \"coursesCount\": 1\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Courses Count (Way 2 - DTO)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/CoursesCountByDTO",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "CoursesCountByDTO"
+              ]
+            },
+            "description": "**Way 2 (Using DTO):**\nReturns each department's name and course count by mapping `Department` entities into `List<DeptCourseCountDTO>`.\n\n**Status Codes:**\n- `200 OK`: JSON array of `DeptCourseCountDTO` objects."
+          },
+          "response": [
+            {
+              "name": "200 OK - Courses Count via DTO",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department/CoursesCountByDTO",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department",
+                    "CoursesCountByDTO"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"departmentName\": \"Computer Science\",\n    \"coursesCount\": 3\n  },\n  {\n    \"departmentName\": \"Information Systems\",\n    \"coursesCount\": 2\n  },\n  {\n    \"departmentName\": \"Software Engineering\",\n    \"coursesCount\": 1\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Artificial Intelligence\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Department",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department"
+              ]
+            },
+            "description": "Creates a new department.\n\n**Request Body:**\n- `name` (string, required): The name of the new department.\n\n**Status Codes:**\n- `201 Created`: Department created successfully. Returns the created object and `Location` header.\n- `400 Bad Request`: Validation failed (e.g., missing `name`)."
+          },
+          "response": [
+            {
+              "name": "201 Created - New Department",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Artificial Intelligence\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"stID\": 4,\n  \"name\": \"Artificial Intelligence\",\n  \"courses\": []\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Department",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stID\": 4,\n  \"name\": \"AI & Data Science\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "4"
+              ]
+            },
+            "description": "Updates an existing department's name.\n\n**Path Parameters:**\n- `id` (int): The department's `stID`.\n\n**Status Codes:**\n- `204 No Content`: Department updated successfully.\n- `404 Not Found`: Department does not exist."
+          },
+          "response": [
+            {
+              "name": "204 No Content - Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"stID\": 4,\n  \"name\": \"AI & Data Science\"\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department",
+                    "4"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "plain",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Delete Department",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Department/4",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Department",
+                "4"
+              ]
+            },
+            "description": "Deletes a department by its `stID`.\n\n**Path Parameters:**\n- `id` (int): The department's `stID`.\n\n**Status Codes:**\n- `204 No Content`: Department deleted successfully.\n- `404 Not Found`: Department does not exist."
+          },
+          "response": [
+            {
+              "name": "204 No Content - Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Department/4",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Department",
+                    "4"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "plain",
+              "header": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "description": "CRUD endpoints for managing courses linked to departments.",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Course",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Course"
+              ]
+            },
+            "description": "Retrieves all courses along with their parent department details.\n\n**Status Codes:**\n- `200 OK`: Returns the list of courses."
+          },
+          "response": [
+            {
+              "name": "200 OK - Seeded Courses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Course",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Course"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"Data Structures\",\n    \"description\": \"Core data structures and complexity\",\n    \"duration\": 40,\n    \"deptId\": 1,\n    \"department\": {\n      \"stID\": 1,\n      \"name\": \"Computer Science\",\n      \"courses\": [null]\n    }\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Algorithms\",\n    \"description\": \"Design and analysis of algorithms\",\n    \"duration\": 45,\n    \"deptId\": 1,\n    \"department\": {\n      \"stID\": 1,\n      \"name\": \"Computer Science\",\n      \"courses\": [null]\n    }\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Course By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Course/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Course",
+                "1"
+              ]
+            },
+            "description": "Retrieves a single course by its `Id`.\n\n**Path Parameters:**\n- `id` (int): The course's `Id`.\n\n**Status Codes:**\n- `200 OK`: Course found.\n- `404 Not Found`: Course not found."
+          },
+          "response": [
+            {
+              "name": "200 OK - Course Found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Course/1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Course",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"name\": \"Data Structures\",\n  \"description\": \"Core data structures and complexity\",\n  \"duration\": 40,\n  \"deptId\": 1,\n  \"department\": {\n    \"stID\": 1,\n    \"name\": \"Computer Science\",\n    \"courses\": [null]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Machine Learning\",\n  \"description\": \"Supervised and unsupervised learning\",\n  \"duration\": 42,\n  \"deptId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Course",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Course"
+              ]
+            },
+            "description": "Creates a new course linked to an existing department (`deptId`).\n\n**Request Body:**\n- `name` (string, required)\n- `description` (string, optional)\n- `duration` (int, hours)\n- `deptId` (int, required — must reference an existing `Department.stID`)\n\n**Status Codes:**\n- `201 Created`: Course created successfully.\n- `400 Bad Request`: Referenced `deptId` does not exist or validation failed."
+          },
+          "response": [
+            {
+              "name": "201 Created - New Course",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Machine Learning\",\n  \"description\": \"Supervised and unsupervised learning\",\n  \"duration\": 42,\n  \"deptId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Course",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Course"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 7,\n  \"name\": \"Machine Learning\",\n  \"description\": \"Supervised and unsupervised learning\",\n  \"duration\": 42,\n  \"deptId\": 1,\n  \"department\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Course",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 7,\n  \"name\": \"Deep Learning\",\n  \"description\": \"Neural networks and architectures\",\n  \"duration\": 50,\n  \"deptId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Course/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Course",
+                "7"
+              ]
+            },
+            "description": "Updates an existing course.\n\n**Path Parameters:**\n- `id` (int): The course's `Id`.\n\n**Status Codes:**\n- `204 No Content`: Course updated successfully.\n- `400 Bad Request`: Referenced `deptId` does not exist.\n- `404 Not Found`: Course not found."
+          },
+          "response": [
+            {
+              "name": "204 No Content - Updated",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"id\": 7,\n  \"name\": \"Deep Learning\",\n  \"description\": \"Neural networks and architectures\",\n  \"duration\": 50,\n  \"deptId\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/Course/7",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Course",
+                    "7"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "plain",
+              "header": [],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Delete Course",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Course/7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "Course",
+                "7"
+              ]
+            },
+            "description": "Deletes a course by its `Id`.\n\n**Path Parameters:**\n- `id` (int): The course's `Id`.\n\n**Status Codes:**\n- `204 No Content`: Course deleted successfully.\n- `404 Not Found`: Course not found."
+          },
+          "response": [
+            {
+              "name": "204 No Content - Deleted",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/Course/7",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "Course",
+                    "7"
+                  ]
+                }
+              },
+              "status": "No Content",
+              "code": 204,
+              "_postman_previewlanguage": "plain",
+              "header": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
